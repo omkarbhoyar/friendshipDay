@@ -2109,7 +2109,9 @@ export function TreasureHunt() {
 
     burstConfetti(0.8);
 
-    /* LAST STAR */
+    /* =====================================================
+       LAST STAR
+       ===================================================== */
 
     if (next.length === STARS.length) {
       heartRain(3000);
@@ -2121,27 +2123,32 @@ export function TreasureHunt() {
         setTimeout(() => {
           setShowFinale(true);
         }, 700);
-      }, 1500);
+      }, 6000);
 
       return;
     }
 
-    /* NORMAL STAR */
+    /* =====================================================
+       NORMAL STAR
+       ===================================================== */
 
     setTimeout(() => {
       setMessage(null);
       setActiveStar(null);
-    }, 1500);
+    }, 9000);
+  };
+
+  /* =======================================================
+     CLOSE POPUP WHEN CLICKING OUTSIDE
+     ======================================================= */
+
+  const closePopup = () => {
+    setMessage(null);
+    setActiveStar(null);
   };
 
   return (
     <>
-      {/* ===================================================
-          TEST BUTTON
-          Opens the finale instantly during development.
-          Remove this block before production if you don't want it.
-          =================================================== */}
-
       {/* ===================================================
           GLOBAL STARS
           =================================================== */}
@@ -2160,27 +2167,46 @@ export function TreasureHunt() {
             <motion.button
               key={i}
               aria-label={`Hidden star ${i + 1}`}
-              onClick={() =>
-                click(i, star.msg)
-              }
-              className="pointer-events-auto absolute text-xl drop-shadow-[0_0_12px_rgba(255,255,255,0.8)] md:text-2xl"
+
+              onClick={(e) => {
+                /*
+                 * Prevent the click from reaching the
+                 * popup/background click handler.
+                 */
+                e.stopPropagation();
+
+                click(i, star.msg);
+              }}
+
+              className="
+                pointer-events-auto
+                absolute
+                text-xl
+                drop-shadow-[0_0_12px_rgba(255,255,255,0.8)]
+                md:text-2xl
+              "
+
               style={{
                 top: `${viewportPosition}px`,
                 left: star.left,
               }}
+
               animate={{
                 opacity: [0.3, 1, 0.3],
                 scale: [0.9, 1.2, 0.9],
                 rotate: [0, 8, -8, 0],
               }}
+
               transition={{
                 duration: 2.4,
                 repeat: Infinity,
                 delay: i * 0.2,
               }}
+
               whileHover={{
                 scale: 1.7,
               }}
+
               whileTap={{
                 scale: 0.6,
               }}
@@ -2203,55 +2229,162 @@ export function TreasureHunt() {
                 ? [1, 1.06, 1]
                 : 1,
           }}
+
           transition={{
             duration: 0.5,
           }}
-          className="glass rounded-full px-4 py-2 font-heading text-xs font-semibold text-primary shadow-lg"
+
+          className="
+            glass
+            rounded-full
+            px-4
+            py-2
+            font-heading
+            text-xs
+            font-semibold
+            text-primary
+            shadow-lg
+          "
         >
           ⭐ Stars found: {found.length}/10
         </motion.div>
       </div>
 
       {/* ===================================================
-          SMALL CENTER MESSAGE
+          STAR MESSAGE POPUP
           =================================================== */}
 
       <AnimatePresence>
         {message && activeStar !== null && (
           <motion.div
             key={activeStar}
-            className="pointer-events-none fixed inset-0 z-[200] flex items-center justify-center px-6"
+
+            /*
+             * Clicking the background closes the popup.
+             */
+            onClick={closePopup}
+
+            className="
+              fixed
+              inset-0
+              z-[200]
+              flex
+              items-center
+              justify-center
+              px-6
+            "
+
             initial={{
               opacity: 0,
               scale: 0.7,
             }}
+
             animate={{
               opacity: 1,
               scale: 1,
             }}
+
             exit={{
               opacity: 0,
               scale: 1.15,
             }}
+
             transition={{
               type: "spring",
               stiffness: 220,
               damping: 18,
             }}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-white/30 bg-black/60 px-7 py-6 text-center shadow-2xl backdrop-blur-xl">
-              <div className="absolute -left-10 -top-10 h-24 w-24 rounded-full bg-pink-400/20 blur-2xl" />
+            {/* =================================================
+                POPUP CARD
+
+                Clicking inside this card does NOT close it.
+                ================================================= */}
+
+            <div
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+
+              className="
+                relative
+                max-w-md
+                overflow-hidden
+                rounded-3xl
+                border
+                border-white/30
+                bg-black/60
+                px-7
+                py-6
+                text-center
+                shadow-2xl
+                backdrop-blur-xl
+              "
+            >
+              {/* Pink glow */}
+
+              <div
+                className="
+                  absolute
+                  -left-10
+                  -top-10
+                  h-24
+                  w-24
+                  rounded-full
+                  bg-pink-400/20
+                  blur-2xl
+                "
+              />
+
+              {/* Star */}
 
               <div className="relative text-4xl">
                 ⭐
               </div>
 
-              <p className="relative mt-3 font-heading text-base font-semibold leading-7 text-white md:text-lg">
+              {/* Message */}
+
+              <p
+                className="
+                  relative
+                  mt-3
+                  font-heading
+                  text-base
+                  font-semibold
+                  leading-7
+                  text-white
+                  md:text-lg
+                "
+              >
                 {message}
               </p>
 
-              <p className="relative mt-2 text-[10px] uppercase tracking-[0.25em] text-white/50">
+              {/* Counter */}
+
+              <p
+                className="
+                  relative
+                  mt-2
+                  text-[10px]
+                  uppercase
+                  tracking-[0.25em]
+                  text-white/50
+                "
+              >
                 Star {found.length} / 10
+              </p>
+
+              {/* Small hint */}
+
+              <p
+                className="
+                  relative
+                  mt-4
+                  text-[10px]
+                  text-white/40
+                "
+              >
+                Tap outside to close
               </p>
             </div>
           </motion.div>
