@@ -2142,16 +2142,6 @@ export function TreasureHunt() {
           Remove this block before production if you don't want it.
           =================================================== */}
 
-      {!showFinale && (
-        <button
-          type="button"
-          onClick={() => setShowFinale(true)}
-          className="fixed bottom-4 right-4 z-[250] rounded-full border border-pink-300/30 bg-black/60 px-4 py-2 text-xs font-semibold text-pink-100 shadow-xl backdrop-blur-md transition hover:scale-105 hover:bg-black/75 active:scale-95"
-        >
-          🧪 Test Finale
-        </button>
-      )}
-
       {/* ===================================================
           GLOBAL STARS
           =================================================== */}
